@@ -7,9 +7,9 @@
       #labels .name { right: 13px; }
       #labels .score { right: 37px; color: #666; font-size: 14px; }
       #labels .tick { right: 6px; color: #666; font-size: 13px; }
-      #scroller { overflow-x: scroll; }
+      #scroller { overflow-x: scroll; overflow-y: hidden; }
       /* hides the labels drawn into the image, since #labels replaces them */
-      #alignment { display: block; height: 399px; margin-left: -212px; }
+      #alignment { display: block; height: 399px; margin: 0 0 -8px -212px; }
     </style>
   </head>
   <body onload="show()">
@@ -35,15 +35,16 @@
         <span class="tick" style="top: 198px">0.5</span>
         <span class="tick" style="top: 237px">0</span>
         <span class="name" style="top: 252px">MAP2 <select id="map2" onchange="show()">
-          <option value="MAP2-3R_P11137" data-score="0.541*">3R (P11137), 1827 aa
-          <option value="MAP2-3R_P11137-2" data-score="0.602">3R (P11137-2), 471 aa
-          <option value="MAP2-3R_P11137-3" data-score="0.541*">3R (P11137-3), 1823 aa
-          <option value="MAP2-4R_P11137-4" data-score="0.605">4R (P11137-4), 559 aa
+          <option value="MAP2-3R_P11137" data-domain="1663,1663,1663" data-score="0.541*">3R (P11137), 1827 aa
+          <option value="MAP2-3R_P11137-2" data-domain="321,319,331" data-score="0.602">3R (P11137-2), 471 aa
+          <option value="MAP2-3R_P11137-3" data-domain="1659,1659,1657" data-score="0.541*">3R (P11137-3), 1823 aa
+          <option value="MAP2-4R_P11137-4" data-domain="368,365,380" data-score="0.605">4R (P11137-4), 559 aa
         </select></span>
       </div>
       <div id="scroller"><img id="alignment"></div>
     </div>
-    <small style="margin-left: 270px">(scroll to see the full alignment)</small>
+    <small style="margin-left: 270px">(scroll to see the full alignment)</small><br>
+    <button style="margin: 8px 0 0 270px" onclick="jump()">jump to microtubule binding domain</button>
     <h3>Full Sequence Scores</h3>
     <table cellspacing="0" cellpadding="0">
       <tr><td>Tau (<span id="tau-isoform"></span>):&nbsp;<td><span id="tau-score"></span>
@@ -61,6 +62,15 @@
         document.getElementById('tau-isoform').textContent = tau.text.split(')')[0].replace(' (', '/');
         document.getElementById('map2-isoform').textContent = map2.text.split(')')[0].replace(' (', '/');
         document.getElementById('note').hidden = !map2.dataset.score.endsWith('*');
+      }
+
+      // data-domain is the number of alignment columns before the domain, for 0N, 1N and 2N tau.
+      // Each column is 14px wide.
+      function jump() {
+        const tau = document.getElementById('tau').selectedOptions[0];
+        const map2 = document.getElementById('map2').selectedOptions[0];
+        const columns = map2.dataset.domain.split(',')[tau.text[0]];
+        document.getElementById('scroller').scrollLeft = 14 * (columns - 1);
       }
     </script>
   </body>
