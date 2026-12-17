@@ -1,8 +1,65 @@
 <html>
-  <head></head>
-  <body>
+  <head>
+    <style>
+      #figure { display: flex; }
+      #labels { position: relative; flex: none; width: 270px; }
+      #labels span { position: absolute; transform: translateY(-50%); white-space: nowrap; }
+      #labels .name { right: 13px; }
+      #labels .score { right: 37px; color: #666; font-size: 14px; }
+      #labels .tick { right: 6px; color: #666; font-size: 13px; }
+      #scroller { overflow-x: scroll; }
+      /* hides the labels drawn into the image, since #labels replaces them */
+      #alignment { display: block; height: 399px; margin-left: -212px; }
+    </style>
+  </head>
+  <body onload="show()">
     <h1>My website :D</h1>
-    Tau: <select id="tau"><option>0N3R<option>0N4R<option>1N3R<option>1N4R<option>2N3R<option>2N4R</select>
-    MAP2: <select id="map2"><option>3R (P11137)<option>3R (P11137-2)<option>3R (P11137-3)<option>4R (P11137-4)</select>
+    <div id="figure">
+      <div id="labels">
+        <span class="tick" style="top: 21px">1</span>
+        <span class="score" style="top: 60px">LLPS-predict score</span>
+        <span class="tick" style="top: 60px">0.5</span>
+        <span class="tick" style="top: 99px">0</span>
+        <span class="name" style="top: 114px">tau <select id="tau" onchange="show()">
+          <option value="0N3R/tau-0N3R_P10636-2" data-score="0.696">0N3R (P10636-2), 352 aa
+          <option value="0N4R/tau-0N4R_P10636-6" data-score="0.680">0N4R (P10636-6), 383 aa
+          <option value="1N3R/tau-1N3R_P10636-4" data-score="0.692">1N3R (P10636-4), 381 aa
+          <option value="1N4R/tau-1N4R_P10636-7" data-score="0.671">1N4R (P10636-7), 412 aa
+          <option value="2N3R/tau-2N3R_P10636-5" data-score="0.672">2N3R (P10636-5), 410 aa
+          <option value="2N4R/tau-2N4R_P10636-8" data-score="0.653">2N4R (P10636-8), 441 aa
+        </select></span>
+
+        <span class="tick" style="top: 159px">1</span>
+        <span class="score" style="top: 198px">LLPS-predict score</span>
+        <span class="tick" style="top: 198px">0.5</span>
+        <span class="tick" style="top: 237px">0</span>
+        <span class="name" style="top: 252px">MAP2 <select id="map2" onchange="show()">
+          <option value="MAP2-3R_P11137" data-score="0.541*">3R (P11137), 1827 aa
+          <option value="MAP2-3R_P11137-2" data-score="0.602">3R (P11137-2), 471 aa
+          <option value="MAP2-3R_P11137-3" data-score="0.541*">3R (P11137-3), 1823 aa
+          <option value="MAP2-4R_P11137-4" data-score="0.605">4R (P11137-4), 559 aa
+        </select></span>
+      </div>
+      <div id="scroller"><img id="alignment"></div>
+    </div>
+    <h3>Full Sequence Scores</h3>
+    <table cellspacing="0" cellpadding="0">
+      <tr><td>MAP2 (<span id="map2-isoform"></span>):&nbsp;<td><span id="map2-score"></span>
+      <tr><td>Tau (<span id="tau-isoform"></span>):&nbsp;<td><span id="tau-score"></span>
+    </table>
+    <p id="note">* sequence length exceeded context window, may be unreliable</p>
+    <p><button onclick="location.href = 'scores.html'">see all scores</button></p>
+    <script>
+      function show() {
+        const tau = document.getElementById('tau').selectedOptions[0];
+        const map2 = document.getElementById('map2').selectedOptions[0];
+        document.getElementById('alignment').src = tau.value + '__' + map2.value + '.png';
+        document.getElementById('tau-score').textContent = tau.dataset.score;
+        document.getElementById('map2-score').textContent = map2.dataset.score;
+        document.getElementById('tau-isoform').textContent = tau.text.split(')')[0].replace(' (', '/');
+        document.getElementById('map2-isoform').textContent = map2.text.split(')')[0].replace(' (', '/');
+        document.getElementById('note').hidden = !map2.dataset.score.endsWith('*');
+      }
+    </script>
   </body>
 </html>
